@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<h1>Restaurants &amp; menu</h1><h2>Restaurants</h2><div class="card"><table>{% for r in rests %}<tr><td>{{ r.name }}</td><td class="muted">{{ r.cuisine }}</td><td><span class="pill {{ 'green' if r.is_open else 'gray' }}">{{ 'Open' if r.is_open else 'Closed' }}</span></td>
+<td class="r"><form method="post" action="{{ url_for('admin_toggle', kind='restaurant', xid=r.restaurant_id) }}"><button class="btn ghost sm">Toggle</button></form></td></tr>{% endfor %}</table></div>
+<h2>Menu items</h2><div class="card scroll"><table>{% for i in items %}<tr><td>{{ i.restaurant }}</td><td>{{ i.name }}</td><td>{{ i.price|inr }}</td><td><span class="pill {{ 'green' if i.available else 'gray' }}">{{ 'Available' if i.available else 'Unavailable' }}</span></td>
+<td class="r"><form method="post" action="{{ url_for('admin_toggle', kind='item', xid=i.item_id) }}"><button class="btn ghost sm">Toggle</button></form></td></tr>{% endfor %}</table></div>{% endblock %}

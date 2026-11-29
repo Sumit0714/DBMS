@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}
+<div class="card form narrow"><h2>Choose your account</h2><p class="muted small">Demo login: pick any sample customer (no password).</p>
+<form method="post"><label>Customer<select name="customer_id">{% for c in customers %}<option value="{{ c.customer_id }}">{{ c.name }} ({{ c.email }})</option>{% endfor %}</select></label><button class="btn">Continue</button></form>
+<p>New here? <a href="{{ url_for('register') }}">Create an account</a></p></div>{% endblock %}

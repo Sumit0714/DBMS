@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<h1>Reports &amp; analytics</h1><p class="muted">Live results of the SQL in <code>sql/06_reports.sql</code>: joins, views, window functions, CTE, subqueries and EXPLAIN.</p>
+{% for r in results %}<div class="card"><h3>{{ loop.index }}. {{ r.title }}</h3><p class="muted small">{{ r.desc }}</p>
+<details><summary>Show SQL</summary><pre>{{ r.sql }}</pre></details>
+<div class="scroll"><table><tr>{% for c in r.cols %}<th>{{ c }}</th>{% endfor %}</tr>
+{% for row in r.rows %}<tr>{% for c in r.cols %}<td>{{ row[c] if row[c] is not none else '-' }}</td>{% endfor %}</tr>{% else %}<tr><td class="muted">No rows</td></tr>{% endfor %}</table></div></div>{% endfor %}{% endblock %}

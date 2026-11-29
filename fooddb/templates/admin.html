@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<div class="rhead"><h1>Admin dashboard</h1><a class="btn ghost sm" href="{{ url_for('admin_catalog') }}">Manage restaurants &amp; menu</a></div>
+<div class="stats row4"><div class="stat"><b>{{ kpi.orders }}</b>Total orders</div><div class="stat"><b>{{ kpi.revenue|inr }}</b>Revenue (delivered)</div><div class="stat"><b>{{ kpi.active }}</b>Active orders</div><div class="stat"><b>{{ kpi.customers }}</b>Customers</div></div>
+<h2>Order pipeline</h2><p>{% for p in pipeline %}<span class="pill {{ p.status }}">{{ p.status|pretty }}: {{ p.n }}</span> {% endfor %}</p>
+<h2>Active orders</h2><div class="card"><table><tr><th>#</th><th>Customer</th><th>Restaurant</th><th>Placed</th><th>Status</th><th>Partner</th><th class="r">Total</th><th></th></tr>
+{% for o in active %}<tr><td>#{{ o.order_id }}</td><td>{{ o.customer }}</td><td>{{ o.restaurant }}</td><td>{{ o.order_time|dt }}</td><td><span class="pill {{ o.status }}">{{ o.status|pretty }}</span></td><td>{{ o.partner or '-' }}</td><td class="r">{{ o.total|inr }}</td>
+<td class="acts"><form method="post" action="{{ url_for('admin_order', oid=o.order_id, action='next') }}"><button class="btn sm">{{ {'placed':'Start preparing','preparing':'Dispatch','out_for_delivery':'Mark delivered'}[o.status] }}</button></form>
+{% if o.status != 'out_for_delivery' %}<form method="post" action="{{ url_for('admin_order', oid=o.order_id, action='cancel') }}"><button class="btn danger sm">Cancel</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="8" class="muted">No active orders.</td></tr>{% endfor %}</table></div>
+<h2>Delivery partners</h2><div class="card"><table><tr><th>Name</th><th>Status</th><th>Deliveries</th><th>Avg minutes</th></tr>{% for p in partners %}<tr><td>{{ p.name }}</td><td><span class="pill {{ 'green' if p.status=='available' else 'gray' }}">{{ p.status }}</span></td><td>{{ p.deliveries }}</td><td>{{ p.avg_minutes or '-' }}</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,68 @@
+erDiagram
+    CUSTOMERS ||--o{ ADDRESSES : "has"
+    CUSTOMERS ||--o{ ORDERS : "places"
+    ADDRESSES ||--o{ ORDERS : "delivered to"
+    RESTAURANTS ||--o{ MENU_ITEMS : "offers"
+    CATEGORIES ||--o{ MENU_ITEMS : "groups"
+    RESTAURANTS ||--o{ ORDERS : "receives"
+    DELIVERY_PARTNERS |o--o{ ORDERS : "delivers"
+    COUPONS |o--o{ ORDERS : "applied to"
+    ORDERS ||--|{ ORDER_ITEMS : "contains"
+    MENU_ITEMS ||--o{ ORDER_ITEMS : "ordered as"
+    ORDERS ||--o| PAYMENTS : "paid by"
+    ORDERS ||--o| REVIEWS : "reviewed in"
+    ORDERS ||--o{ ORDER_STATUS_LOG : "audited by"
+    CUSTOMERS ||--o{ REVIEWS : "writes"
+    RESTAURANTS ||--o{ REVIEWS : "rated by"
+    CUSTOMERS { int customer_id PK
+        string name
+        string email UK
+        string phone UK }
+    ADDRESSES { int address_id PK
+        int customer_id FK
+        string line1
+        string pincode }
+    RESTAURANTS { int restaurant_id PK
+        string name
+        string cuisine
+        bool is_open
+        decimal avg_rating }
+    CATEGORIES { int category_id PK
+        string name UK }
+    MENU_ITEMS { int item_id PK
+        int restaurant_id FK
+        int category_id FK
+        decimal price
+        bool available }
+    DELIVERY_PARTNERS { int partner_id PK
+        string name
+        string vehicle_no UK
+        enum status }
+    COUPONS { int coupon_id PK
+        string code UK
+        int discount_pct
+        date valid_till }
+    ORDERS { int order_id PK
+        int customer_id FK
+        int restaurant_id FK
+        int address_id FK
+        int partner_id FK
+        int coupon_id FK
+        enum status
+        decimal total }
+    ORDER_ITEMS { int order_id PK,FK
+        int item_id PK,FK
+        int quantity
+        decimal unit_price }
+    PAYMENTS { int payment_id PK
+        int order_id FK,UK
+        enum method
+        enum status }
+    REVIEWS { int review_id PK
+        int order_id FK,UK
+        int rating
+        string comment }
+    ORDER_STATUS_LOG { int log_id PK
+        int order_id FK
+        string new_status
+        datetime changed_at }

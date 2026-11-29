@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}FoodDash{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<header class="nav"><div class="wrap nav-in">
+  <a class="logo" href="{{ url_for('home') }}">🍽️ Food<span>Dash</span></a>
+  <nav>
+    <a href="{{ url_for('restaurants') }}">Restaurants</a>
+    <a href="{{ url_for('my_orders') }}">My Orders</a>
+    <a href="{{ url_for('reports') }}">Reports</a>
+    <a href="{{ url_for('admin') }}">Admin</a>
+  </nav>
+  <div class="nav-r">
+    <a class="btn ghost sm" href="{{ url_for('cart') }}">🛒 Cart <b>{{ cart_count }}</b></a>
+    {% if me %}<span class="who">{{ me.name }}</span><a class="btn ghost sm" href="{{ url_for('logout') }}">Logout</a>
+    {% else %}<a class="btn sm" href="{{ url_for('login') }}">Login</a>{% endif %}
+  </div></div></header>
+<main class="wrap">
+  {% with msgs = get_flashed_messages(with_categories=true) %}{% for c, m in msgs %}<div class="flash {{ c }}">{{ m }}</div>{% endfor %}{% endwith %}
+  {% block body %}{% endblock %}
+</main>
+<footer class="wrap foot">FoodDash · DBMS Capstone · MySQL + Flask</footer>
+</body></html>

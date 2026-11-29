@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<div class="rhead"><div><h1>{{ r.name }}</h1><p class="muted">{{ r.cuisine }} · {{ r.city }} · <span class="star">★ {{ r.avg_rating }}</span> ({{ r.review_count }} reviews)</p></div>
+<div>{% if not r.is_open %}<span class="pill gray">Closed now</span>{% endif %} <a class="btn ghost sm" href="?veg={{ 0 if veg else 1 }}">{{ 'Show all' if veg else '🌱 Veg only' }}</a></div></div>
+{% for cat, items in menu.items() %}<h2>{{ cat }}</h2><div class="card">{% for it in items %}
+<div class="item"><div><span class="dot {{ 'veg' if it.is_veg else 'nonveg' }}"></span><b>{{ it.name }}</b><div class="muted">{{ it.price|inr }}</div></div>
+{% if it.available and r.is_open %}<form method="post" action="{{ url_for('cart_add') }}" class="add"><input type="hidden" name="item_id" value="{{ it.item_id }}"><input type="number" name="qty" value="1" min="1" max="20"><button class="btn sm">Add</button></form>
+{% else %}<span class="pill gray">Unavailable</span>{% endif %}</div>{% endfor %}</div>{% endfor %}
+<h2>Recent reviews</h2><div class="card">{% for v in reviews %}<div class="rev"><span class="star">{{ '★'*v.rating }}{{ '☆'*(5-v.rating) }}</span> <b>{{ v.name }}</b> <span class="muted small">{{ v.created_at|dt }}</span><div>{{ v.comment or '' }}</div></div>{% else %}<span class="muted">No reviews yet.</span>{% endfor %}</div>
+{% endblock %}

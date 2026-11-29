@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}
+<div class="rhead"><div><h1>Order #{{ o.order_id }}</h1><p class="muted">{{ o.restaurant }} · {{ o.order_time|dt }}</p></div><span class="pill big {{ o.status }}">{{ o.status|pretty }}</span></div>
+<div class="two"><div class="card"><h3>Items</h3><table>{% for i in items %}<tr><td>{{ i.name }} × {{ i.quantity }}</td><td class="r">{{ i.line|inr }}</td></tr>{% endfor %}
+<tr><td class="muted">Subtotal</td><td class="r">{{ o.subtotal|inr }}</td></tr>
+<tr><td class="muted">Discount {% if o.coupon %}({{ o.coupon }}){% endif %}</td><td class="r">− {{ o.discount|inr }}</td></tr>
+<tr><td class="muted">Delivery fee</td><td class="r">{{ o.delivery_fee|inr }}</td></tr>
+<tr class="sum"><td>Total</td><td class="r">{{ o.total|inr }}</td></tr></table>
+<p class="muted small">Payment: {{ o.method }} · {{ o.pay_status }}</p></div>
+<div class="card"><h3>Tracking</h3><ul class="tl">{% for l in log %}<li><b>{{ l.new_status|pretty }}</b><span class="muted small">{{ l.changed_at|dt }}</span></li>{% endfor %}</ul>
+<p class="small">Deliver to: {{ o.line1 }}, {{ o.city }} {{ o.pincode }}</p>
+{% if o.partner %}<p class="small">Delivery partner: <b>{{ o.partner }}</b> ({{ o.partner_phone }})</p>{% endif %}
+{% if o.status in ('placed','preparing') %}<form method="post" action="{{ url_for('cancel_order', oid=o.order_id) }}"><button class="btn danger sm">Cancel order</button></form>{% endif %}</div></div>
+{% if o.status == 'delivered' %}<div class="card form"><h3>Your review</h3>
+{% if review %}<span class="star">{{ '★'*review.rating }}{{ '☆'*(5-review.rating) }}</span> {{ review.comment or '' }}
+{% else %}<form method="post" action="{{ url_for('review', oid=o.order_id) }}"><label>Rating<select name="rating"><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Okay</option><option value="2">2 - Poor</option><option value="1">1 - Terrible</option></select></label>
+<label>Comment<input name="comment" maxlength="300"></label><button class="btn sm">Submit review</button></form>{% endif %}</div>{% endif %}{% endblock %}

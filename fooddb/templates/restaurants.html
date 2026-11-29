@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<h1>Restaurants</h1>
+<form class="filters" method="get"><input name="q" placeholder="Search by name" value="{{ q }}">
+<select name="cuisine" onchange="this.form.submit()"><option value="">All cuisines</option>{% for c in cuisines %}<option {{ 'selected' if c==cuisine }}>{{ c }}</option>{% endfor %}</select><button class="btn sm">Search</button></form>
+<div class="grid">{% for r in rows %}<a class="card rest {{ '' if r.is_open else 'closed' }}" href="{{ url_for('restaurant', rid=r.restaurant_id) }}">
+<h3>{{ r.name }}</h3><p class="muted">{{ r.cuisine }} · {{ r.city }}</p>
+<p>{% if r.review_count %}<span class="star">★ {{ r.avg_rating }}</span> <span class="muted">({{ r.review_count }})</span>{% else %}<span class="muted">No reviews yet</span>{% endif %}
+ {% if not r.is_open %}<span class="pill gray">Closed</span>{% else %}<span class="pill green">Open</span>{% endif %}</p></a>{% endfor %}
+{% if not rows %}<p class="muted">No restaurants match.</p>{% endif %}</div>{% endblock %}

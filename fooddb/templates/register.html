@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<div class="card form narrow"><h2>Create account</h2><form method="post">
+<label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label>
+<label>Phone (10 digits)<input name="phone" pattern="[6-9][0-9]{9}" required></label><label>Address<input name="line1" required></label>
+<div class="two2"><label>City<input name="city" value="Gurugram" required></label><label>Pincode<input name="pincode" pattern="[0-9]{6}" required></label></div>
+<button class="btn">Register</button></form><p class="muted small">Phone, email and pincode are also validated by database CHECK constraints.</p></div>{% endblock %}

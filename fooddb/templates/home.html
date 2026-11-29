@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero"><div><h1>Hungry? We deliver <span>fast.</span></h1>
+<p>Order from local restaurants. Every order is validated, priced and tracked inside the database with triggers and stored procedures.</p>
+<a class="btn" href="{{ url_for('restaurants') }}">Browse restaurants</a></div>
+<div class="stats">
+  <div class="stat"><b>{{ stats.open_restaurants }}</b>Open restaurants</div>
+  <div class="stat"><b>{{ stats.dishes }}</b>Dishes</div>
+  <div class="stat"><b>{{ stats.delivered }}</b>Orders delivered</div>
+  <div class="stat"><b>{{ stats.free_partners }}</b>Partners free now</div></div></section>
+<h2>⭐ Top rated</h2>
+<div class="grid">{% for r in top %}<a class="card rest" href="{{ url_for('restaurant', rid=r.restaurant_id) }}"><h3>{{ r.name }}</h3>
+<p class="muted">{{ r.cuisine }} · {{ r.city }}</p><p><span class="star">★ {{ r.avg_rating }}</span> <span class="muted">({{ r.review_count }} reviews)</span></p></a>{% endfor %}</div>
+<div class="two"><div><h2>🔥 Most ordered dishes</h2><div class="card"><table>{% for p in popular %}<tr><td>{{ p.item }}<div class="muted small">{{ p.restaurant }}</div></td><td class="r">{{ p.units_sold }} sold</td></tr>{% endfor %}</table></div></div>
+<div><h2>🎟️ Coupons</h2>{% for c in coupons %}<div class="card coupon"><b>{{ c.code }}</b><span>{{ c.discount_pct }}% off up to {{ c.max_discount|inr }} on orders above {{ c.min_order|inr }}</span></div>{% endfor %}</div></div>
+{% endblock %}

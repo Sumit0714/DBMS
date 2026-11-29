@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block body %}
+<h1>Your cart</h1>
+{% if not lines %}<div class="card muted">Your cart is empty. <a href="{{ url_for('restaurants') }}">Browse restaurants</a></div>{% else %}
+<p class="muted">From <b>{{ rest.name }}</b></p>
+<form method="post" action="{{ url_for('cart_update') }}" class="card"><table>
+<tr><th>Item</th><th>Price</th><th>Qty</th><th class="r">Total</th></tr>
+{% for l in lines %}<tr><td>{{ l.name }}</td><td>{{ l.price|inr }}</td><td><input class="qty" type="number" min="0" max="20" name="q_{{ l.item_id }}" value="{{ l.qty }}"></td><td class="r">{{ l.line|inr }}</td></tr>{% endfor %}
+<tr class="sum"><td colspan="3">Subtotal</td><td class="r">{{ subtotal|inr }}</td></tr></table>
+<button class="btn ghost sm">Update quantities</button> <span class="muted small">Set quantity to 0 to remove. Delivery is free above ₹499, otherwise ₹40. The final total is calculated by the database.</span></form>
+<form method="post" action="{{ url_for('checkout') }}" class="card form"><h3>Checkout</h3>
+{% if not session.customer_id %}<p>Please <a href="{{ url_for('login', next='/cart') }}">log in</a> to place your order.</p>{% else %}
+<label>Delivery address<select name="address_id">{% for a in addresses %}<option value="{{ a.address_id }}">{{ a.label }}: {{ a.line1 }}, {{ a.city }} {{ a.pincode }}</option>{% endfor %}</select></label>
+<label>Coupon (optional)<input name="coupon" placeholder="e.g. WELCOME20" list="cl"><datalist id="cl">{% for c in coupons %}<option value="{{ c.code }}">{% endfor %}</datalist></label>
+<label>Payment method<select name="method"><option>UPI</option><option>CARD</option><option>WALLET</option><option value="COD">Cash on delivery</option></select></label>
+<button class="btn">Place order</button>{% endif %}</form>{% endif %}{% endblock %}
